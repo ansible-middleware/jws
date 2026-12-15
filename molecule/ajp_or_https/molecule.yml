@@ -8,6 +8,7 @@ provisioner:
     group_vars:
       all:
         jws_listen_ajp_enabled: True
+        jws_listen_ajp_secret: "molecule-ajp-test-secret"
         jws_listen_https_enabled: True
   env:
     ANSIBLE_FORCE_COLOR: "true"
