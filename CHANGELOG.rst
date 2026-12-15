@@ -6,6 +6,9 @@ middleware\_automation.jws Release Notes
 
 This changelog describes changes after version 0.0.3.
 
+v2.2.0
+======
+
 v2.1.4
 ======
 
