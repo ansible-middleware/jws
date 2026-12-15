@@ -408,3 +408,5 @@ releases:
     - 311.yaml
     - 312.yaml
     release_date: '2026-06-03'
+  2.2.0:
+    release_date: '2026-12-15'
