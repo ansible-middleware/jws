@@ -85,8 +85,8 @@ Role Defaults
 | `jws_listen_ajp_enabled`                 | Enable listening on ajp port             | `False`                                       |
 | `jws_listen_ajp_address`                 | Bind address for ajp                     | `::1`                                         |
 | `jws_listen_ajp_port`                    | Tomcat ajp listen port                   | `8009`                                        |
-| `jws_listen_ajp_secret_required`         | Enable loading secret from vault         | `True`                                        |
-| `jws_listen_ajp_secret`                  | Passphrase for vault secret              | `secret`                                      |
+| `jws_listen_ajp_secret_required`         | Require a shared secret on the AJP connector | `True`                                    |
+| `jws_listen_ajp_secret`                  | AJP shared secret (mandatory when AJP is enabled and `jws_listen_ajp_secret_required` is `True`) | `''` |
 | `jws_systemd_enabled`                    | Enable tomcat systemd unit               | `False`                                       |
 | `jws_systemd_script_interpreter`         | Interpreter for systemd unit             | `bash`                                        |
 | `jws_systemd_script_shebang`             | Customize sysVinit script shebang        | `#!/bin/{{ jws_systemd_script_interpreter }}` |
@@ -104,7 +104,7 @@ Role Defaults
 | `jws_tomcat_vault_keystore`   | vault keystore filename, made available in playbook files lookup paths   | `vault.keystore`   |
 | `jws_tomcat_vault_enabled`    | Enable value                                                             | `False`            |
 | `jws_tomcat_vault_alias`      | Alias for loading from vault                                             | `my_vault`         |
-| `jws_tomcat_vault_storepass`  | Tomcat keystore password                                                 | `123456`           |
+| `jws_tomcat_vault_storepass`  | Tomcat keystore password (mandatory when `jws_tomcat_vault_enabled` is `True`) | `''`         |
 | `jws_tomcat_vault_iteration`  | Number of iteration for vault encryption                                 | `44`               |
 | `jws_tomcat_vault_salt`       | Salt for encrypting tomcat vault                                         | `1234abcd`         |
 | `jws_tomcat_vault_properties` | vault.properties filename, made available in playbook files lookup paths | `vault.properties` |

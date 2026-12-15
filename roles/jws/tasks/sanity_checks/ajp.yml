@@ -12,3 +12,14 @@
       - jws.listen.https.port != ""
     quiet: true
     fail_msg: "Required parameters for AJP connector have not been provided"
+
+- name: "Ensure an AJP secret has been provided when secret is required."
+  ansible.builtin.assert:
+    that:
+      - jws_listen_ajp_secret is defined
+      - jws_listen_ajp_secret | string | length > 0
+    quiet: true
+    fail_msg: >-
+      jws_listen_ajp_secret must be explicitly set
+      when jws_listen_ajp_enabled and jws_listen_ajp_secret_required are True.
+  when: jws_listen_ajp_secret_required | bool

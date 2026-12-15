@@ -176,6 +176,12 @@
         - jws_listen_https_enabled is defined
         - jws_listen_https_enabled
 
+    - name: "Include tomcat-vault sanity check tasks"
+      ansible.builtin.include_tasks: sanity_checks/vault.yml
+      when:
+        - jws_tomcat_vault_enabled is defined
+        - jws_tomcat_vault_enabled
+
     - name: "Deploy custom configuration files"
       become: "{{ jws_install_requires_become | default(true) }}"
       ansible.builtin.template:

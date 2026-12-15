@@ -1,0 +1,10 @@
+---
+- name: "Ensure a tomcat-vault keystore password has been provided."
+  ansible.builtin.assert:
+    that:
+      - jws_tomcat_vault_storepass is defined
+      - jws_tomcat_vault_storepass | string | length > 0
+    quiet: true
+    fail_msg: >-
+      jws_tomcat_vault_storepass must be explicitly set to the keystore password
+      when jws_tomcat_vault_enabled is True.
